@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://muhqgucab48s"]
+
+[ext_resource type="Script" uid="uid://dmqf8xrdf5lb0" path="res://scenes/game_over.gd" id="1_6bcno"]
+
+[node name="Node2D" type="Control" unique_id=2141637613]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_6bcno")

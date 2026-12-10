@@ -143,7 +143,11 @@ states/moverx/position = Vector2(501.13953, 148)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_d2wvv"), "idle", "moverx", SubResource("AnimationNodeStateMachineTransition_60mlk"), "moverx", "idle", SubResource("AnimationNodeStateMachineTransition_i4ail"), "idle", "moverab", SubResource("AnimationNodeStateMachineTransition_g2els"), "moverab", "idle", SubResource("AnimationNodeStateMachineTransition_qhqgy"), "idle", "moverar", SubResource("AnimationNodeStateMachineTransition_dqkch"), "moverar", "idle", SubResource("AnimationNodeStateMachineTransition_qlg0r")]
 graph_offset = Vector2(-19.860474, -2.2510529)
 
-[node name="player" type="CharacterBody2D" unique_id=124884391]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s110n"]
+radius = 5.0
+height = 16.0
+
+[node name="player" type="CharacterBody2D" unique_id=124884391 groups=["player"]]
 script = ExtResource("1_g2els")
 Bando = 2
 inv = ExtResource("2_qhqgy")
@@ -185,3 +189,10 @@ offset_right = 40.0
 offset_bottom = 29.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="hitbox" type="Area2D" parent="." unique_id=1704279862]
+input_pickable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1167868977]
+position = Vector2(0, -7)
+shape = SubResource("CapsuleShape2D_s110n")
