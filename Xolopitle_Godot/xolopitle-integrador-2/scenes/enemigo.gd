@@ -80,18 +80,13 @@ func _on_navigation_agent_2d_velocity_computed(safe_velocity: Vector2) -> void:
 
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
-	# 1. Ignorar al propio enemigo y al escenario (TileMapLayer)
 	if body == self or body.name == "TileMapLayer":
 		return
-	
-	# 2. Imprimir qué tocó (solo si no es el mapa)
-	print("¡Algo tocó el hitbox! Es: ", body.name)
-	
-	# 3. Comprobar si es el jugador
+		
 	if body.is_in_group("player"):
-		print("¡Es el jugador! Cambiando de escena...")
 		set_physics_process(false)
 		if death_scene != null:
-			get_tree().change_scene_to_packed(death_scene)
+			# ¡ESTA ES LA LÍNEA CORREGIDA!
+			get_tree().call_deferred("change_scene_to_packed", death_scene)
 		else:
 			print("ERROR: death_scene vacía en el Inspector.")
