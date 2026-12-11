@@ -9,6 +9,8 @@ var bus_musica: int
 var bus_sfx: int
 
 func _ready() -> void:
+	AudioManager.reproducir_musica("menu") #
+	
 	panel_principal.visible = true
 	panel_opciones.visible = false
 	

@@ -7,6 +7,7 @@ extends Control # O extends Control, asegúrate de que coincida con el tipo de t
 @onready var btn_salir: Button = $SalirBtn
 
 func _ready() -> void:
+	AudioManager.reproducir_musica("derrota")
 	# Mostramos el puntaje guardado
 	puntaje_label.text = "Puntaje Final: " + str(Global.puntaje_actual)
 

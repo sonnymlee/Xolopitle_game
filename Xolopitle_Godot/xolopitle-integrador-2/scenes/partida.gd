@@ -17,6 +17,7 @@ var estado: GlobalEnums.Estado = GlobalEnums.Estado.NO_INICIADA
 var jugador: Node2D
 
 func _ready() -> void:
+	AudioManager.reproducir_musica("partida") #
 	iniciar_partida()
 
 func iniciar_partida() -> void:

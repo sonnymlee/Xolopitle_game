@@ -23,6 +23,7 @@ buses/default_bus_layout="uid://bssv8eneno20c"
 
 GlobalEnums="*uid://bseabxbhf5cbu"
 Global="*uid://df8le5pj4lwkt"
+AudioManager="*uid://cmjoes75elnm7"
 
 [display]
 
