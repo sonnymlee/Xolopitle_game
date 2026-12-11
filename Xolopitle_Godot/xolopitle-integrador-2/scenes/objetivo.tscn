@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dritd3p1ibbs"]
 
-[ext_resource type="Texture2D" uid="uid://bsy3djrj2f0og" path="res://assets/sprite/EXCLAMACIÓN.png" id="1_12cpa"]
 [ext_resource type="Script" uid="uid://c6k61bawd1cdu" path="res://scenes/objetivo.gd" id="1_ixotn"]
+[ext_resource type="Texture2D" uid="uid://snp6nnhc3f4x" path="res://assets/sprite/pc.png" id="2_ixotn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tb0aa"]
 
@@ -9,9 +9,11 @@
 script = ExtResource("1_ixotn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1538767524]
-texture = ExtResource("1_12cpa")
+scale = Vector2(0.019, 0.019)
+texture = ExtResource("2_ixotn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1317518545]
+position = Vector2(0, 2)
 shape = SubResource("CircleShape2D_tb0aa")
 
 [node name="Info" type="Label" parent="." unique_id=1231152248]
@@ -20,6 +22,8 @@ offset_top = -19.0
 offset_right = 60.999996
 offset_bottom = -7.0
 scale = Vector2(0.3167489, 0.65764934)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 8
 text = "DIFICULTAD: Dificil"
+
+[node name="Timer" type="Timer" parent="." unique_id=549459401]

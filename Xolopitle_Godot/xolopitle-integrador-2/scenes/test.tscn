@@ -3123,9 +3123,13 @@ physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_74lek")
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_s110n"]
+<<<<<<< Updated upstream
 vertices = PackedVector2Array(153, -47.078125, 50.289063, -47.921875, 42.75, -150.15625, 153, -151.84375)
+=======
+vertices = PackedVector2Array(356.21875, -172.02344, 361.7578, 70.03125, 43.960938, 70.96875, 43.03125, -172.96094)
+>>>>>>> Stashed changes
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(32, -160, 163, -162, 163, -37, 31, -67)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(33, -183, 366, -182, 372, 80, 34, 81)])
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j5jx5"]
 texture = ExtResource("1_bl13t")
@@ -6385,6 +6389,7 @@ tile_map_data = PackedByteArray("AAAAAPn/AQAoAAUAAAAAAPv/AQAoAAcAAAAAAPz/AQAoAAg
 tile_set = SubResource("TileSet_2pkav")
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=287574329]
+position = Vector2(272, -552)
 navigation_polygon = SubResource("NavigationPolygon_s110n")
 
 [node name="StickCollectable" parent="." unique_id=1015207682 instance=ExtResource("3_iyx0m")]
@@ -6413,17 +6418,17 @@ tile_map_data = PackedByteArray("AAAAAP7/AAA0ADYAAAAAAP//AAA0ADcAAAABAP7/AAA1ADY
 tile_set = SubResource("TileSet_q6l6t")
 
 [node name="player" parent="." unique_id=124884391 instance=ExtResource("2_iyx0m")]
-position = Vector2(49, -35)
+position = Vector2(331, -56)
 Velocidad = 90
 
 [node name="Objetivo" parent="." unique_id=1429677155 instance=ExtResource("5_lpvoh")]
-position = Vector2(125, -59)
+position = Vector2(383, -56)
 
 [node name="Guardado" type="Node2D" parent="." unique_id=537277995]
 script = ExtResource("5_j5jx5")
 
 [node name="enemigo" parent="." unique_id=1654520233 instance=ExtResource("6_lpvoh")]
-position = Vector2(153, -143)
+position = Vector2(326, -705)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=617852991]
 visible = false

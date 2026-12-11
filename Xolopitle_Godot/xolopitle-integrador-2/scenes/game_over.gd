@@ -9,12 +9,12 @@ extends Control # O extends Control, asegúrate de que coincida con el tipo de t
 func _ready() -> void:
 	AudioManager.reproducir_musica("derrota")
 	# Mostramos el puntaje guardado
-	puntaje_label.text = "Puntaje Final: " + str(Global.puntaje_actual)
+	puntaje_label.text =str(Global.puntaje_actual)
 
 func _on_reintentar_btn_pressed() -> void:
 	var nombre_jugador = nombre_input.text
 	if nombre_jugador == "":
-		nombre_jugador = "Anónimo"
+		nombre_jugador = "TTR"
 		
 	print("Guardando puntaje de: ", nombre_jugador)
 	Global.puntaje_actual = 0

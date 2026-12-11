@@ -143,8 +143,8 @@ transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition
 graph_offset = Vector2(-19.860474, -2.2510529)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pt7sq"]
-radius = 5.0
-height = 16.0
+radius = 8.0
+height = 24.0
 
 [node name="enemigo" type="CharacterBody2D" unique_id=124884391]
 collision_layer = 2
