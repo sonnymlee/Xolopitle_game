@@ -3123,11 +3123,7 @@ physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_74lek")
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_s110n"]
-<<<<<<< Updated upstream
-vertices = PackedVector2Array(153, -47.078125, 50.289063, -47.921875, 42.75, -150.15625, 153, -151.84375)
-=======
 vertices = PackedVector2Array(356.21875, -172.02344, 361.7578, 70.03125, 43.960938, 70.96875, 43.03125, -172.96094)
->>>>>>> Stashed changes
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(33, -183, 366, -182, 372, 80, 34, 81)])
 
