@@ -4,7 +4,7 @@ extends Node
 var musicas: Dictionary = {
 	"menu": preload("res://assets/Audio/Music/MusMenu.wav"),
 	"partida": preload("res://assets/Audio/Music/MusPartida.wav"),
-	"derrota": preload("res://assets/Audio/Music/MusDerrota.wav"),
+	#"derrota": preload("res://assets/Audio/Music/MusDerrota.wav"),
 	"victoria": preload("res://assets/Audio/Music/MusVictoria.wav"),
 }
 
