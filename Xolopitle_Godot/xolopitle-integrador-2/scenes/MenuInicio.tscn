@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://c3mik0an48ls7"]
+
+[ext_resource type="Script" uid="uid://co8nx2l1rg5rr" path="res://scenes/menu_inicio.gd" id="1_n0tpi"]
+[ext_resource type="Texture2D" uid="uid://kardcudajwf0" path="res://assets/Imgs/aaaaaa.jpg" id="2_8m8lv"]
+
+[node name="MenuInicio" type="Control" unique_id=776466841]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n0tpi")
+
+[node name="PanelPrincipal" type="VBoxContainer" parent="." unique_id=272817756]
+layout_mode = 0
+offset_right = 256.0
+offset_bottom = 240.0
+alignment = 1
+
+[node name="Titulo" type="Label" parent="PanelPrincipal" unique_id=1049219777]
+layout_mode = 2
+theme_type_variation = &"GraphFrameTitleLabel"
+text = "RPG Definitivo"
+horizontal_alignment = 1
+
+[node name="BtnJugar" type="Button" parent="PanelPrincipal" unique_id=1302376319]
+layout_mode = 2
+text = "Jugar"
+flat = true
+
+[node name="BtnOpciones" type="Button" parent="PanelPrincipal" unique_id=787438287]
+layout_mode = 2
+text = "Opciones"
+flat = true
+
+[node name="BtnSalir" type="Button" parent="PanelPrincipal" unique_id=1751773976]
+layout_mode = 2
+text = "Salir"
+flat = true
+
+[node name="PanelOpciones" type="VBoxContainer" parent="." unique_id=1847800879]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LabelMusica" type="Label" parent="PanelOpciones" unique_id=862287044]
+layout_mode = 2
+text = "Volumen Musica"
+
+[node name="HSliderMusica" type="HSlider" parent="PanelOpciones" unique_id=149056336]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="LabelSFX" type="Label" parent="PanelOpciones" unique_id=1998892349]
+layout_mode = 2
+text = "Volumen efectos"
+
+[node name="HSliderSFX" type="HSlider" parent="PanelOpciones" unique_id=1363085022]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="BtnVolver" type="Button" parent="PanelOpciones" unique_id=1507998701]
+layout_mode = 2
+text = "Volver"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2100552292]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_8m8lv")
+expand_mode = 1
