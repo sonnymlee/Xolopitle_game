@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Xolopitle_integrador2"
-run/main_scene="uid://c3mik0an48ls7"
+run/main_scene="res://scenes/ui/MenuInicio.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -21,9 +21,9 @@ buses/default_bus_layout="uid://bssv8eneno20c"
 
 [autoload]
 
-GlobalEnums="*uid://bseabxbhf5cbu"
-Global="*uid://df8le5pj4lwkt"
-AudioManager="*uid://cmjoes75elnm7"
+GlobalEnums="*res://autoload/GlobalEnums.gd"
+Global="*res://autoload/Global.gd"
+AudioManager="*res://autoload/AudioManager.gd"
 
 [display]
 

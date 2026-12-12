@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://mbjmb88324fh"]
 
-[ext_resource type="Script" uid="uid://dknqkbxvonhvt" path="res://stick_collectable.gd" id="1_m43rf"]
+[ext_resource type="Script" uid="uid://dknqkbxvonhvt" path="res://scenes/entidades/stick_collectable.gd" id="1_m43rf"]
 [ext_resource type="Resource" uid="uid://d2rxjhohsjguy" path="res://inventory/Items/stick.tres" id="2_gne4f"]
 [ext_resource type="Texture2D" uid="uid://d4mvgepp0bv0m" path="res://assets/items/item988.png" id="2_nv3jk"]
 
@@ -15,9 +15,9 @@ item = ExtResource("2_gne4f")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=735274701]
 texture = ExtResource("2_nv3jk")
 
-[node name="InteractableArea" type="Area2D" parent="." unique_id=1218323174]
+[node name="AreaInteraccion" type="Area2D" parent="." unique_id=1218323174]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableArea" unique_id=1102875558]
+[node name="ColisionInteraccion" type="CollisionShape2D" parent="AreaInteraccion" unique_id=1102875558]
 shape = SubResource("CircleShape2D_vkqoe")
 
-[connection signal="body_entered" from="InteractableArea" to="." method="_on_interactable_area_body_entered"]
+[connection signal="body_entered" from="AreaInteraccion" to="." method="_on_interactable_area_body_entered"]

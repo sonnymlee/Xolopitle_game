@@ -16,10 +16,11 @@ enum State {
 var state: State = State.IDLE
 
 @onready var spawn_point: Vector2 = global_position
+@onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_playback: AnimationNodeStateMachinePlayback = $AnimationTree["parameters/playback"]
 @onready var player: CharacterBody2D = get_tree().get_first_node_in_group("player")
-@onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
+@onready var nav_agent: NavigationAgent2D = $Navegacion
 
 func _ready() -> void:
 	animation_tree.set_active(true)
@@ -58,9 +59,9 @@ func move() -> void:
 	
 	if state == State.IDLE or State.CHASE:
 		if velocity.x < -0.01:
-			$Sprite2D.flip_h = true
+			sprite.flip_h = true
 		elif velocity.x > 0.01:
-			$Sprite2D.flip_h = false
+			sprite.flip_h = false
 	
 	update_animation()
 	
@@ -80,7 +81,7 @@ func _on_navigation_agent_2d_velocity_computed(safe_velocity: Vector2) -> void:
 
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
-	if body == self or body.name == "TileMapLayer":
+	if body == self or body is TileMapLayer:
 		return
 		
 	if body.is_in_group("player"):

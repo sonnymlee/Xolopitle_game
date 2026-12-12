@@ -21,8 +21,8 @@ var comandos_falsos = [
 	"Extracting sensitive data..."
 ]
 
-@onready var info: Label = $Info
-@onready var timer: Timer = $Timer
+@onready var info: Label = $LabelInfo
+@onready var timer: Timer = $TimerHackeo
 
 func _ready() -> void:
 	info.visible = false

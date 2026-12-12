@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c3mik0an48ls7"]
 
-[ext_resource type="Script" uid="uid://co8nx2l1rg5rr" path="res://scenes/menu_inicio.gd" id="1_n0tpi"]
+[ext_resource type="Script" uid="uid://co8nx2l1rg5rr" path="res://scenes/ui/menu_inicio.gd" id="1_n0tpi"]
 [ext_resource type="Texture2D" uid="uid://kardcudajwf0" path="res://assets/Imgs/aaaaaa.jpg" id="2_8m8lv"]
 [ext_resource type="Texture2D" uid="uid://q8storud4hq4" path="res://assets/Main.jpeg" id="2_gdope"]
 
@@ -13,10 +13,23 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_n0tpi")
 
-[node name="Main" type="Sprite2D" parent="." unique_id=1932584381]
+[node name="FondoPrincipal" type="Sprite2D" parent="." unique_id=1932584381]
 position = Vector2(129, 120.00001)
 scale = Vector2(0.22395834, 0.2777778)
 texture = ExtResource("2_gdope")
+
+[node name="FondoOpciones" type="TextureRect" parent="." unique_id=2100552292]
+visible = false
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_8m8lv")
+expand_mode = 1
 
 [node name="PanelPrincipal" type="VBoxContainer" parent="." unique_id=272817756]
 layout_mode = 0
@@ -76,15 +89,3 @@ value = 1.0
 [node name="BtnVolver" type="Button" parent="PanelOpciones" unique_id=1507998701]
 layout_mode = 2
 text = "Volver"
-
-[node name="FondoOpciones" type="TextureRect" parent="." unique_id=2100552292]
-z_index = -1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("2_8m8lv")
-expand_mode = 1

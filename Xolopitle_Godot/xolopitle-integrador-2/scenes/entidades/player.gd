@@ -17,6 +17,7 @@ enum State{
 var state: State =State.IDLE
 var moveDirection: Vector2 = Vector2(0,0)
 
+@onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_playback: AnimationNodeStateMachinePlayback = $AnimationTree["parameters/playback"]
 
@@ -34,9 +35,9 @@ func movementLoop() -> void:
 	
 	if state == State.IDLE or State.MOVERX:
 		if moveDirection.x < -0.1:
-			$Sprite2D.flip_h = true
+			sprite.flip_h = true
 		elif moveDirection.x > 0.1:
-			$Sprite2D.flip_h = false
+			sprite.flip_h = false
 	
 	if moveDirection.x != 0  and state == State.IDLE:
 		state = State.MOVERX

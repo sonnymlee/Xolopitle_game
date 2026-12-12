@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dctqjej1t8xb3"]
 
 [ext_resource type="Texture2D" uid="uid://bq0ab3277305l" path="res://assets/sprite/e1.png" id="1_7kcpm"]
-[ext_resource type="Script" uid="uid://dyrwgfdwarsmu" path="res://scenes/enemigo.gd" id="1_hlx46"]
-[ext_resource type="PackedScene" uid="uid://muhqgucab48s" path="res://scenes/GameOver.tscn" id="2_1yqjy"]
+[ext_resource type="Script" uid="uid://dyrwgfdwarsmu" path="res://scenes/entidades/enemigo.gd" id="1_hlx46"]
+[ext_resource type="PackedScene" uid="uid://muhqgucab48s" path="res://scenes/ui/GameOver.tscn" id="2_1yqjy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2pkav"]
 radius = 6.0
@@ -146,14 +146,10 @@ graph_offset = Vector2(-19.860474, -2.2510529)
 radius = 8.0
 height = 24.0
 
-[node name="enemigo" type="CharacterBody2D" unique_id=124884391]
+[node name="Enemigo" type="CharacterBody2D" unique_id=124884391]
 collision_layer = 2
 script = ExtResource("1_hlx46")
 death_scene = ExtResource("2_1yqjy")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1457268695]
-position = Vector2(0, -4)
-shape = SubResource("CircleShape2D_2pkav")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=901588189]
 position = Vector2(0, -8)
@@ -163,7 +159,11 @@ hframes = 3
 vframes = 4
 frame = 1
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1806680140]
+[node name="ColisionFisica" type="CollisionShape2D" parent="." unique_id=1457268695]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_2pkav")
+
+[node name="Camara" type="Camera2D" parent="." unique_id=1806680140]
 position = Vector2(0, 1)
 offset = Vector2(0, -10)
 zoom = Vector2(4, 4)
@@ -175,14 +175,14 @@ libraries/ = SubResource("AnimationLibrary_qlg0r")
 tree_root = SubResource("AnimationNodeStateMachine_2pkav")
 anim_player = NodePath("../AnimationPlayer")
 
-[node name="hitbox" type="Area2D" parent="." unique_id=743900830]
+[node name="Navegacion" type="NavigationAgent2D" parent="." unique_id=1194123081]
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=743900830]
 collision_layer = 4
 input_pickable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1928606376]
+[node name="ColisionHitbox" type="CollisionShape2D" parent="Hitbox" unique_id=1928606376]
 position = Vector2(0, -8)
 shape = SubResource("CapsuleShape2D_pt7sq")
 
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1194123081]
-
-[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

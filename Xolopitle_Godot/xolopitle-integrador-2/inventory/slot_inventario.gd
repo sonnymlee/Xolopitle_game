@@ -1,9 +1,9 @@
 extends Panel
 
-@onready var item_visual: Sprite2D = $CenterContainer/Panel/ItemDisplay
-@onready var amount_text: Label = $CenterContainer/Panel/Label
+@onready var item_visual: Sprite2D = $ContenedorCentro/PanelContenido/IconoItem
+@onready var amount_text: Label = $ContenedorCentro/PanelContenido/LabelCantidad
 
-func update(slot: InvSlot):
+func update(slot: InvSlot) -> void:
 	if !slot.item:
 		item_visual.visible = false
 		amount_text.visible = false

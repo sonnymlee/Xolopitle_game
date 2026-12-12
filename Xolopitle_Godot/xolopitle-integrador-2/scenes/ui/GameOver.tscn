@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://muhqgucab48s"]
 
-[ext_resource type="Script" uid="uid://dmqf8xrdf5lb0" path="res://scenes/game_over.gd" id="1_ouftm"]
+[ext_resource type="Script" uid="uid://dmqf8xrdf5lb0" path="res://scenes/ui/game_over.gd" id="1_ouftm"]
 [ext_resource type="Texture2D" uid="uid://bsr2ewpaxctum" path="res://assets/gameover.jpeg" id="2_qae0b"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ouftm"]
@@ -16,17 +16,21 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ouftm")
 
-[node name="Gameover" type="Sprite2D" parent="." unique_id=1574413632]
+[node name="FondoGameOver" type="Sprite2D" parent="." unique_id=1574413632]
 position = Vector2(127.999985, 120.25)
 scale = Vector2(0.22222221, 0.27719906)
 texture = ExtResource("2_qae0b")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1633690112]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="PanelPuntaje" type="Control" parent="." unique_id=1633690112]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="Puntaje" type="Label" parent="." unique_id=2122292860]
+[node name="LabelPuntaje" type="Label" parent="PanelPuntaje" unique_id=2122292860]
 layout_mode = 0
 offset_left = 89.0
 offset_top = 111.0
@@ -34,7 +38,7 @@ offset_right = 168.0
 offset_bottom = 134.0
 horizontal_alignment = 1
 
-[node name="NombreInput" type="LineEdit" parent="." unique_id=570180775]
+[node name="InputNombre" type="LineEdit" parent="PanelPuntaje" unique_id=570180775]
 layout_mode = 0
 offset_left = 69.0
 offset_top = 152.0
@@ -47,24 +51,25 @@ max_length = 3
 emoji_menu_enabled = false
 virtual_keyboard_enabled = false
 
-[node name="ReintentarBtn" type="Button" parent="." unique_id=1883682094]
+[node name="PanelBotones" type="HBoxContainer" parent="." unique_id=1954812033]
 layout_mode = 0
 offset_left = 44.0
 offset_top = 182.0
-offset_right = 118.0
+offset_right = 211.0
 offset_bottom = 206.0
+theme_override_constants/separation = 20
+
+[node name="BtnReintentar" type="Button" parent="PanelBotones" unique_id=1883682094]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 icon = SubResource("PlaceholderTexture2D_ouftm")
 vertical_icon_alignment = 2
 
-[node name="SalirBtn" type="Button" parent="." unique_id=1525059596]
-layout_mode = 0
-offset_left = 138.0
-offset_top = 182.0
-offset_right = 211.0
-offset_bottom = 206.0
+[node name="BtnSalir" type="Button" parent="PanelBotones" unique_id=1525059596]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 icon = SubResource("PlaceholderTexture2D_dh54o")
 icon_alignment = 2
 vertical_icon_alignment = 2
-
-[connection signal="pressed" from="ReintentarBtn" to="." method="_on_reintentar_btn_pressed"]
-[connection signal="pressed" from="SalirBtn" to="." method="_on_salir_btn_pressed"]
