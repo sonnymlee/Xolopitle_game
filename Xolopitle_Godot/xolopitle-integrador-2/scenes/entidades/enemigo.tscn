@@ -149,6 +149,8 @@ height = 24.0
 [node name="Enemigo" type="CharacterBody2D" unique_id=124884391]
 collision_layer = 2
 script = ExtResource("1_hlx46")
+speed = 100
+aggro_range = 200.0
 death_scene = ExtResource("2_1yqjy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=901588189]

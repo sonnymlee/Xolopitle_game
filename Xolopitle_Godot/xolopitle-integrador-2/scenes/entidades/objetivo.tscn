@@ -21,15 +21,15 @@ shape = SubResource("CircleShape2D_tb0aa")
 
 [node name="LabelInfo" type="Label" parent="." unique_id=1231152248]
 z_index = 10
-offset_left = 3.0
-offset_top = -19.0
-offset_right = 75.0
-offset_bottom = -7.0
+offset_left = 14.0
+offset_top = -16.0
+offset_right = 86.0
+offset_bottom = -4.0
 scale = Vector2(0.3167489, 0.65764934)
 theme_override_colors/font_color = Color(0, 1, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 8
 theme_override_styles/normal = SubResource("StyleBoxFlat_pe0jf")
-text = "DIFICULTAD: Dificil"
+text = "Nodo"
 
 [node name="TimerHackeo" type="Timer" parent="." unique_id=549459401]
