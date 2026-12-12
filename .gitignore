@@ -1,0 +1,12 @@
+# Build outputs y ejecutables Java (pesados para GitHub)
+xg1/target/
+xg1/ejecutable/
+*.jar
+*.exe
+*.class
+
+# Basura del sistema operativo
+.DS_Store
+Thumbs.db
+__MACOSX/
+*~

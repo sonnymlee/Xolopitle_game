@@ -2,7 +2,6 @@ extends Control
 
 @onready var fondo_leaderboard: Sprite2D = $FondoLeaderboard
 @onready var panel_puntajes: Control = $PanelPuntajes
-@onready var label_titulo: Label = $PanelPuntajes/LabelTitulo
 @onready var contenedor_puntajes: GridContainer = $PanelPuntajes/ContenedorPuntajes
 
 @onready var panel_botones: HBoxContainer = $PanelBotones

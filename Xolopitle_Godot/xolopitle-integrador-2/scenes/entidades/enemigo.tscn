@@ -166,11 +166,6 @@ frame = 1
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_2pkav")
 
-[node name="Camara" type="Camera2D" parent="." unique_id=1806680140]
-position = Vector2(0, 1)
-offset = Vector2(0, -10)
-zoom = Vector2(4, 4)
-
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1579193991]
 libraries/ = SubResource("AnimationLibrary_qlg0r")
 

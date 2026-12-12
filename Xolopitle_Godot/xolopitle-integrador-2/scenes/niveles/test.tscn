@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://by3akn4jlplm4" path="res://scripts/guardado.gd" id="5_j5jx5"]
 [ext_resource type="PackedScene" uid="uid://dritd3p1ibbs" path="res://scenes/entidades/objetivo.tscn" id="5_lpvoh"]
 [ext_resource type="PackedScene" uid="uid://dctqjej1t8xb3" path="res://scenes/entidades/enemigo.tscn" id="6_lpvoh"]
-[ext_resource type="Texture2D" uid="uid://b42cd5fb5wylr" path="res://assets/Imgs/MAPA.jpeg" id="7_at5dv"]
 [ext_resource type="Script" uid="uid://v2irnx4s0iwv" path="res://scenes/niveles/spawner.gd" id="8_4tsbd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_74lek"]
@@ -6397,13 +6396,6 @@ tile_set = SubResource("TileSet_q6l6t")
 [node name="Navegacion" type="NavigationRegion2D" parent="Mapa" unique_id=287574329]
 position = Vector2(272, -552)
 navigation_polygon = SubResource("NavigationPolygon_s110n")
-
-[node name="ReferenciaMapa" type="Sprite2D" parent="Mapa" unique_id=617852991]
-visible = false
-modulate = Color(1, 1, 1, 0.31764707)
-position = Vector2(865, -361)
-scale = Vector2(2, 2)
-texture = ExtResource("7_at5dv")
 
 [node name="Personajes" type="Node2D" parent="." unique_id=1827364510]
 
