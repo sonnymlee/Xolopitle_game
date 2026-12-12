@@ -4,26 +4,28 @@ extends Control
 @onready var panel_opciones: VBoxContainer = $PanelOpciones
 @onready var slider_musica: HSlider = $PanelOpciones/HSliderMusica
 @onready var slider_sfx: HSlider = $PanelOpciones/HSliderSFX
+@onready var fondo_nuevo: Sprite2D = $Main
+@onready var fondo_opciones: CanvasItem = $FondoOpciones
 
 var bus_musica: int
 var bus_sfx: int
 
 func _ready() -> void:
-	AudioManager.reproducir_musica("menu") #
+	AudioManager.reproducir_musica("menu")
 	
 	panel_principal.visible = true
 	panel_opciones.visible = false
+	fondo_nuevo.visible = true
+	fondo_opciones.visible = false
 	
-	# Obtenemos el índice de los buses creados
 	bus_musica = AudioServer.get_bus_index("Musica")
 	bus_sfx = AudioServer.get_bus_index("SFX")
 	
-	# Sincronizamos los sliders con el volumen actual
 	slider_musica.value = db_to_linear(AudioServer.get_bus_volume_db(bus_musica))
 	slider_sfx.value = db_to_linear(AudioServer.get_bus_volume_db(bus_sfx))
 	
-	# Conexiones de botones y sliders
 	$PanelPrincipal/BtnJugar.pressed.connect(_on_jugar_pressed)
+	$PanelPrincipal/BtnMarcadores.pressed.connect(_on_marcadores_pressed) # <-- Cambia "BtnMarcadores" por el nombre exacto de tu botón
 	$PanelPrincipal/BtnOpciones.pressed.connect(_on_opciones_pressed)
 	$PanelPrincipal/BtnSalir.pressed.connect(_on_salir_pressed)
 	$PanelOpciones/BtnVolver.pressed.connect(_on_volver_pressed)
@@ -34,13 +36,20 @@ func _ready() -> void:
 func _on_jugar_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/test.tscn")
 
+func _on_marcadores_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/Leaderboard.tscn")
+
 func _on_opciones_pressed() -> void:
 	panel_principal.visible = false
+	fondo_nuevo.visible = false
 	panel_opciones.visible = true
+	fondo_opciones.visible = true
 
 func _on_volver_pressed() -> void:
 	panel_opciones.visible = false
+	fondo_opciones.visible = false
 	panel_principal.visible = true
+	fondo_nuevo.visible = true
 
 func _on_salir_pressed() -> void:
 	get_tree().quit()
