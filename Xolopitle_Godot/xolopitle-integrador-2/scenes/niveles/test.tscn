@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://dctqjej1t8xb3" path="res://scenes/entidades/enemigo.tscn" id="6_lpvoh"]
 [ext_resource type="Texture2D" uid="uid://b42cd5fb5wylr" path="res://assets/Imgs/MAPA.jpeg" id="7_at5dv"]
 [ext_resource type="Script" uid="uid://v2irnx4s0iwv" path="res://scenes/niveles/spawner.gd" id="8_4tsbd"]
-[ext_resource type="PackedScene" uid="uid://c6k1lyk5md6m6" path="res://scenes/objetivo.tscn" id="9_butu2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_74lek"]
 texture = ExtResource("1_bl13t")
@@ -6439,7 +6438,7 @@ c cargar partida"
 [node name="Guardado" type="Node" parent="Sistemas" unique_id=537277995]
 script = ExtResource("5_j5jx5")
 
-[node name="Spawner" type="Node2D" parent="." unique_id=913902460]
+[node name="Spawner" type="Node2D" parent="Sistemas" unique_id=913902460]
 script = ExtResource("8_4tsbd")
 enemigo_scene = ExtResource("6_lpvoh")
-objetivo_scene = ExtResource("9_butu2")
+objetivo_scene = ExtResource("5_lpvoh")

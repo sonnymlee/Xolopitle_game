@@ -12,7 +12,6 @@ extends Control
 
 @onready var slider_musica: HSlider = $PanelOpciones/HSliderMusica
 @onready var slider_sfx: HSlider = $PanelOpciones/HSliderSFX
-@onready var check_pantalla_completa: CheckButton = $PanelOpciones/CheckPantallaCompleta
 @onready var btn_volver: Button = $PanelOpciones/BtnVolver
 
 var bus_musica: int
@@ -31,7 +30,6 @@ func _ready() -> void:
 
 	slider_musica.value = db_to_linear(AudioServer.get_bus_volume_db(bus_musica))
 	slider_sfx.value = db_to_linear(AudioServer.get_bus_volume_db(bus_sfx))
-	check_pantalla_completa.button_pressed = Global.es_pantalla_completa()
 
 	btn_jugar.pressed.connect(_on_jugar_pressed)
 	btn_marcadores.pressed.connect(_on_marcadores_pressed)
@@ -41,11 +39,9 @@ func _ready() -> void:
 
 	slider_musica.value_changed.connect(_on_musica_changed)
 	slider_sfx.value_changed.connect(_on_sfx_changed)
-	check_pantalla_completa.toggled.connect(_on_pantalla_completa_toggled)
-	Global.pantalla_completa_cambiada.connect(_on_pantalla_completa_cambiada)
 
 func _on_jugar_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/niveles/test.tscn")
+	get_tree().change_scene_to_file("res://scenes/ui/IntroInstrucciones.tscn")
 
 func _on_marcadores_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/Leaderboard.tscn")
@@ -72,9 +68,3 @@ func _on_musica_changed(valor: float) -> void:
 func _on_sfx_changed(valor: float) -> void:
 	AudioServer.set_bus_volume_db(bus_sfx, linear_to_db(valor))
 	AudioServer.set_bus_mute(bus_sfx, valor <= 0.0)
-
-func _on_pantalla_completa_toggled(activa: bool) -> void:
-	Global.activar_pantalla_completa(activa)
-
-func _on_pantalla_completa_cambiada(activa: bool) -> void:
-	check_pantalla_completa.set_pressed_no_signal(activa)

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Inv" format=3 uid="uid://cneattvcblmvn"]
 
-[ext_resource type="Script" path="res://inv_slot.gd" id="2_64j6k"]
+[ext_resource type="Script" uid="uid://blwrc8bsq368o" path="res://inventory/inv_slot.gd" id="2_64j6k"]
 [ext_resource type="Script" uid="uid://bg2grusrws4ao" path="res://inventory/inventory.gd" id="3_he1iw"]
 
 [resource]

@@ -62,13 +62,25 @@ flat = true
 
 [node name="PanelOpciones" type="VBoxContainer" parent="." unique_id=1847800879]
 visible = false
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -65.0
+offset_right = 80.0
+offset_bottom = 65.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+alignment = 1
 
 [node name="LabelMusica" type="Label" parent="PanelOpciones" unique_id=862287044]
 layout_mode = 2
 text = "Volumen Musica"
+horizontal_alignment = 1
 
 [node name="HSliderMusica" type="HSlider" parent="PanelOpciones" unique_id=149056336]
 layout_mode = 2
@@ -79,16 +91,13 @@ value = 1.0
 [node name="LabelSFX" type="Label" parent="PanelOpciones" unique_id=1998892349]
 layout_mode = 2
 text = "Volumen efectos"
+horizontal_alignment = 1
 
 [node name="HSliderSFX" type="HSlider" parent="PanelOpciones" unique_id=1363085022]
 layout_mode = 2
 max_value = 1.0
 step = 0.05
 value = 1.0
-
-[node name="CheckPantallaCompleta" type="CheckButton" parent="PanelOpciones" unique_id=1892347105]
-layout_mode = 2
-text = "Pantalla completa"
 
 [node name="BtnVolver" type="Button" parent="PanelOpciones" unique_id=1507998701]
 layout_mode = 2

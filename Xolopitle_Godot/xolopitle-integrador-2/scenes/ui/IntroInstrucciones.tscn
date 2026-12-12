@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://d3n8x7q2k4m9p"]
+
+[ext_resource type="Script" path="res://scenes/ui/intro_instrucciones.gd" id="1_intro"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_marco"]
+bg_color = Color(0.0509804, 0.0901961, 0.141176, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.180392, 0.85098, 0.94902, 0.85)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="IntroInstrucciones" type="Control" unique_id=1904827361]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_intro")
+
+[node name="FondoIntro" type="ColorRect" parent="." unique_id=1814726350]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0313726, 0.054902, 0.0941176, 1)
+
+[node name="MarcoTerminal" type="Panel" parent="." unique_id=1724625349]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 18.0
+offset_right = -14.0
+offset_bottom = -46.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_marco")
+
+[node name="PanelTexto" type="VBoxContainer" parent="MarcoTerminal" unique_id=1634524338]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = -12.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="LabelEncabezado" type="Label" parent="MarcoTerminal/PanelTexto" unique_id=1544423327]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25098, 0.921569, 1, 1)
+theme_override_font_sizes/font_size = 7
+text = "[ TERMINAL // 1 / 4 ]"
+horizontal_alignment = 1
+
+[node name="LabelMensaje" type="Label" parent="MarcoTerminal/PanelTexto" unique_id=1454322316]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85098, 1, 0.921569, 1)
+theme_override_font_sizes/font_size = 9
+text = "Eres uno de muchos hackers en esta ciudad."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="LabelIndicador" type="Label" parent="MarcoTerminal/PanelTexto" unique_id=1364221305]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45098, 0.721569, 0.780392, 0.85)
+theme_override_font_sizes/font_size = 6
+text = "ESPACIO / ENTER / CLIC para continuar"
+horizontal_alignment = 1
+
+[node name="PanelBotones" type="HBoxContainer" parent="." unique_id=1274120294]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = -36.0
+offset_right = -14.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="BtnSaltar" type="Button" parent="PanelBotones" unique_id=1184019283]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 7
+text = "Saltar"
+
+[node name="BtnSiguiente" type="Button" parent="PanelBotones" unique_id=1093918272]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 7
+text = "Siguiente >"

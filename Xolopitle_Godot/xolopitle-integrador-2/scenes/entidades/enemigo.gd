@@ -10,12 +10,13 @@ enum State {
 @export_category("Stats")
 @export var speed:int = 40
 @export var aggro_range: float = 50
+@export var radio_territorio: float = 240.0
 @export_category("Related Scene")
 @export var death_scene: PackedScene
 @export_category("Audio")
-@export var distancia_max_sonido: float = 180.0
-@export var volumen_min_db: float = -12.0
-@export var volumen_max_db: float = 8.0
+@export var distancia_max_sonido: float = 320.0
+@export var volumen_min_db: float = -6.0
+@export var volumen_max_db: float = 12.0
 
 var state: State = State.IDLE
 
@@ -28,13 +29,18 @@ var state: State = State.IDLE
 @onready var sfx_pasos: AudioStreamPlayer2D = $SfxPasos
 
 func _ready() -> void:
+	if not is_in_group("enemigos"):
+		add_to_group("enemigos")
 	animation_tree.set_active(true)
 	sfx_pasos.finished.connect(_on_sfx_pasos_finished)
 	
 func _physics_process(_delta: float) -> void:
 	var esta_moviendose := false
+	var dist_jugador := distance_to_player()
+	var jugador_en_territorio := player != null and player.global_position.distance_to(spawn_point) <= radio_territorio
+	var enemigo_en_territorio := global_position.distance_to(spawn_point) <= radio_territorio
 
-	if distance_to_player() <= aggro_range:
+	if dist_jugador <= aggro_range and (jugador_en_territorio or enemigo_en_territorio):
 		state = State.CHASE
 		move()
 		esta_moviendose = true
@@ -112,7 +118,8 @@ func actualizar_sonido_pasos(esta_moviendose: bool) -> void:
 		return
 
 	var cercania := clampf(1.0 - (dist / distancia_max_sonido), 0.0, 1.0)
-	sfx_pasos.volume_db = lerpf(volumen_min_db, volumen_max_db, cercania)
+	# Curva sqrt para que empiece a advertir claramente desde lejos y suba fuerte al acercarse
+	sfx_pasos.volume_db = lerpf(volumen_min_db, volumen_max_db, sqrt(cercania))
 	if not sfx_pasos.playing:
 		sfx_pasos.play()
 

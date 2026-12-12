@@ -5,7 +5,7 @@ extends Node2D
 @export var radio_spawn: float = 400.0 # Qué tan lejos de ti aparecen las cosas
 @export var max_enemigos: int = 5 # Límite para que no se llene de enemigos
 
-@onready var player = get_tree().get_first_node_in_group("player")
+@onready var player: Node2D = get_tree().get_first_node_in_group("player")
 var timer_spawn: Timer
 
 func _ready() -> void:
@@ -29,25 +29,45 @@ func _on_timer_spawn_timeout() -> void:
 		_spawnear_objeto(objetivo_scene, "objetivo")
 
 func _spawnear_objeto(escena: PackedScene, tipo: String) -> void:
-	if escena == null: return
-	
-	if tipo == "enemigo":
-		var enemigos_actuales = get_tree().get_nodes_in_group("enemigos")
-		if enemigos_actuales.size() >= max_enemigos:
-			return
+	if escena == null or player == null:
+		return
 
-	var angulo_aleatorio = randf() * TAU 
-	var direccion = Vector2(cos(angulo_aleatorio), sin(angulo_aleatorio))
-	var posicion_spawn = player.global_position + (direccion * radio_spawn)
-	
-	var map = get_world_2d().navigation_map
-	var punto_seguro = NavigationServer2D.map_get_closest_point(map, posicion_spawn)
-	
+	var enemigos_actuales := get_tree().get_nodes_in_group("enemigos")
+	if tipo == "enemigo" and enemigos_actuales.size() >= max_enemigos:
+		return
+
+	var map := get_world_2d().navigation_map
+	var punto_seguro := Vector2.ZERO
+	var intentos := 6 if tipo == "enemigo" else 1
+
+	for i in range(intentos):
+		var angulo_aleatorio := randf() * TAU
+		var direccion := Vector2(cos(angulo_aleatorio), sin(angulo_aleatorio))
+		var posicion_spawn: Vector2 = player.global_position + (direccion * radio_spawn)
+		punto_seguro = NavigationServer2D.map_get_closest_point(map, posicion_spawn)
+
+		if tipo != "enemigo":
+			break
+
+		var muy_cerca_de_otro := false
+		for enemigo in enemigos_actuales:
+			if is_instance_valid(enemigo) and enemigo.global_position.distance_to(punto_seguro) < 200.0:
+				muy_cerca_de_otro = true
+				break
+		if not muy_cerca_de_otro:
+			break
+
 	var instancia = escena.instantiate()
-	
-	# ¡EL CAMBIO IMPORTANTE ESTÁ AQUÍ!
-	get_parent().add_child(instancia) # Primero lo añadimos al mundo
-	instancia.global_position = punto_seguro # Luego le decimos dónde ir
-	
-	if tipo == "enemigo" and not instancia.is_in_group("enemigos"):
-		instancia.add_to_group("enemigos")
+	var destino: Node = get_tree().current_scene
+	if tipo == "enemigo" and destino.has_node("Personajes"):
+		destino = destino.get_node("Personajes")
+	elif tipo == "objetivo" and destino.has_node("Objetivos"):
+		destino = destino.get_node("Objetivos")
+
+	destino.add_child(instancia)
+	instancia.global_position = punto_seguro
+
+	if tipo == "enemigo":
+		instancia.spawn_point = punto_seguro
+		if not instancia.is_in_group("enemigos"):
+			instancia.add_to_group("enemigos")
