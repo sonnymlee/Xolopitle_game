@@ -3,11 +3,12 @@
 [ext_resource type="Texture2D" uid="uid://de4k3x8g1q7u3" path="res://assets/tiles/hyptosis_tile-art-batch-1.png" id="1_bl13t"]
 [ext_resource type="PackedScene" uid="uid://bmn33jri51qex" path="res://scenes/entidades/player.tscn" id="2_iyx0m"]
 [ext_resource type="Script" uid="uid://d3ryffagajk0e" path="res://scenes/niveles/test.gd" id="2_jcd4p"]
-[ext_resource type="PackedScene" uid="uid://mbjmb88324fh" path="res://scenes/entidades/stick_collectable.tscn" id="3_iyx0m"]
 [ext_resource type="Script" uid="uid://by3akn4jlplm4" path="res://scripts/guardado.gd" id="5_j5jx5"]
 [ext_resource type="PackedScene" uid="uid://dritd3p1ibbs" path="res://scenes/entidades/objetivo.tscn" id="5_lpvoh"]
 [ext_resource type="PackedScene" uid="uid://dctqjej1t8xb3" path="res://scenes/entidades/enemigo.tscn" id="6_lpvoh"]
 [ext_resource type="Texture2D" uid="uid://b42cd5fb5wylr" path="res://assets/Imgs/MAPA.jpeg" id="7_at5dv"]
+[ext_resource type="Script" uid="uid://v2irnx4s0iwv" path="res://scenes/niveles/spawner.gd" id="8_4tsbd"]
+[ext_resource type="PackedScene" uid="uid://c6k1lyk5md6m6" path="res://scenes/objetivo.tscn" id="9_butu2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_74lek"]
 texture = ExtResource("1_bl13t")
@@ -6377,9 +6378,9 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_j5jx5")
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_s110n"]
-vertices = PackedVector2Array(356.21875, -172.02344, 361.7578, 70.03125, 43.960938, 70.96875, 43.03125, -172.96094)
+vertices = PackedVector2Array(1154.2109, -168.03906, 1168.7734, 500.0078, 38.070313, 501.97656, 42.921875, -172.95313)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(33, -183, 366, -182, 372, 80, 34, 81)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(33, -183, 1164, -178, 1179, 510, 28, 512)])
 
 [node name="NivelPrincipal" type="Node2D" unique_id=1512904811]
 script = ExtResource("2_jcd4p")
@@ -6419,17 +6420,6 @@ position = Vector2(326, -705)
 [node name="Objetivo" parent="Objetivos" unique_id=1429677155 instance=ExtResource("5_lpvoh")]
 position = Vector2(383, -56)
 
-[node name="Coleccionables" type="Node2D" parent="." unique_id=1645382910]
-
-[node name="StickCollectable1" parent="Coleccionables" unique_id=1015207682 instance=ExtResource("3_iyx0m")]
-position = Vector2(68, -90)
-
-[node name="StickCollectable2" parent="Coleccionables" unique_id=358608200 instance=ExtResource("3_iyx0m")]
-position = Vector2(124, -106)
-
-[node name="StickCollectable3" parent="Coleccionables" unique_id=29438610 instance=ExtResource("3_iyx0m")]
-position = Vector2(93, -154)
-
 [node name="Interfaz" type="Node2D" parent="." unique_id=1546291830]
 
 [node name="LabelControles" type="Label" parent="Interfaz" unique_id=1894923431]
@@ -6448,3 +6438,8 @@ c cargar partida"
 
 [node name="Guardado" type="Node" parent="Sistemas" unique_id=537277995]
 script = ExtResource("5_j5jx5")
+
+[node name="Spawner" type="Node2D" parent="." unique_id=913902460]
+script = ExtResource("8_4tsbd")
+enemigo_scene = ExtResource("6_lpvoh")
+objetivo_scene = ExtResource("9_butu2")
