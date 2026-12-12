@@ -1,13 +1,13 @@
 extends Control
 
-@onready var contenedor: VBoxContainer = $ContenedorPuntajes # Asegúrate de que se llame así
-@onready var btn_volver: Button = $VolverBtn # Asegúrate de que se llame así
+@onready var contenedor: GridContainer = $ContenedorPuntajes # Asegúrate que se llame así
+@onready var btn_volver: Button = $VolverBtn
 
 func _ready() -> void:
-	# Cargamos los puntajes guardados en el Global
-	Global.cargar_puntajes()
-	
-	# Si está vacío, mostramos un mensaje
+	# 1. Borrar textos anteriores INMEDIATAMENTE (usando free() en vez de queue_free())
+	for hijo in contenedor.get_children():
+		hijo.free()
+		
 	if Global.lista_puntajes.is_empty():
 		var label_vacio = Label.new()
 		label_vacio.text = "Aún no hay puntajes guardados."
@@ -15,21 +15,37 @@ func _ready() -> void:
 		contenedor.add_child(label_vacio)
 		return
 		
-	# Creamos un Label por cada puntaje en la lista
-	var posicion = 1
-	for registro in Global.lista_puntajes:
-		var label = Label.new()
-		# Formato: 1. NOMBRE ...... 500 pts
-		label.text = "%d. %s ........ %d pts" % [posicion, registro["nombre"], registro["puntos"]]
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# 2. Crear las 3 columnas por cada puntaje
+	for i in range(Global.lista_puntajes.size()):
+		var registro = Global.lista_puntajes[i]
 		
-		# Aquí puedes ponerle estilo (color verde, fuente, etc.)
-		label.add_theme_color_override("font_color", Color.GREEN)
+		# Columna 1: Posición
+		var lbl_pos = Label.new()
+		lbl_pos.text = str(i + 1)
+		lbl_pos.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		configurar_estilo(lbl_pos)
+		contenedor.add_child(lbl_pos)
 		
-		contenedor.add_child(label)
-		posicion += 1
+		# Columna 2: Nombre
+		var lbl_nombre = Label.new()
+		lbl_nombre.text = registro["nombre"]
+		lbl_nombre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		configurar_estilo(lbl_nombre)
+		contenedor.add_child(lbl_nombre)
+		
+		# Columna 3: Puntaje
+		var lbl_puntos = Label.new()
+		lbl_puntos.text = str(registro["puntos"])
+		lbl_puntos.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		configurar_estilo(lbl_puntos)
+		contenedor.add_child(lbl_puntos)
 
-# Conecta la señal "pressed" de tu botón a esta función
+# Función auxiliar para aplicar el color y tamaño de letra
+func configurar_estilo(label: Label) -> void:
+	label.add_theme_color_override("font_color", Color.GREEN)
+	# ¡AQUÍ CAMBIAS EL TAMAÑO DE LA LETRA!
+	label.add_theme_font_size_override("font_size", 9) 
+
 func _on_btn_volver_pressed() -> void:
-	# Cambia esto por la escena de tu Menú Principal
-	get_tree().change_scene_to_file("res://scenes/menu_principal.tscn")
+	# Pon aquí la ruta a tu menú principal o al juego
+	get_tree().change_scene_to_file("res://scenes/test.tscn") 
