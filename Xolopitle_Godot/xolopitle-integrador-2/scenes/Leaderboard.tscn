@@ -1,7 +1,36 @@
 [gd_scene format=3 uid="uid://cbnkoe3hfj6kf"]
 
+[ext_resource type="Script" uid="uid://gpfte0odp15o" path="res://scenes/leaderboard.gd" id="1_0tlxa"]
+[ext_resource type="Texture2D" uid="uid://2fsv8tkq7tgu" path="res://assets/LeaderBoard.jpeg" id="2_bnibd"]
+
 [node name="Control" type="Control" unique_id=1160965915]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("1_0tlxa")
+
+[node name="Titulo" type="Label" parent="." unique_id=1975237180]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ContenedorPuntajes" type="VBoxContainer" parent="." unique_id=1487154099]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 88.0
+offset_right = 82.0
+offset_bottom = 128.0
+theme_override_constants/separation = 20
+
+[node name="VolverBtn" type="Button" parent="." unique_id=1800197199]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 201.0
+offset_right = 118.0
+offset_bottom = 226.0
+
+[node name="LeaderBoard" type="Sprite2D" parent="." unique_id=1386741724]
+position = Vector2(127.99999, 120.000015)
+scale = Vector2(0.22222222, 0.27777776)
+texture = ExtResource("2_bnibd")

@@ -14,13 +14,17 @@ func _ready() -> void:
 func _on_reintentar_btn_pressed() -> void:
 	var nombre_jugador = nombre_input.text
 	if nombre_jugador == "":
-		nombre_jugador = "TTR"
+		nombre_jugador = "AAA" # Nombre por defecto si no escribe nada
 		
-	print("Guardando puntaje de: ", nombre_jugador)
+	# ¡AQUÍ GUARDAMOS EL PUNTAJE!
+	Global.guardar_puntaje(nombre_jugador, Global.puntaje_actual)
+	
+	# Reiniciamos el puntaje para la próxima partida
 	Global.puntaje_actual = 0
 	
-	# Cambia esta ruta por la ruta de tu escena principal (partida.tscn o test.tscn)
-	get_tree().change_scene_to_file("res://scenes/test.tscn") 
+	# Volvemos al juego
+	get_tree().change_scene_to_file("res://scenes/test.tscn") # Pon tu ruta correcta aquí
+
 
 func _on_salir_btn_pressed() -> void:
 	get_tree().quit()
