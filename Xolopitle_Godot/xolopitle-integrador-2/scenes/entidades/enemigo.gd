@@ -13,9 +13,9 @@ enum State {
 @export_category("Related Scene")
 @export var death_scene: PackedScene
 @export_category("Audio")
-@export var distancia_max_sonido: float = 160.0
-@export var volumen_min_db: float = -24.0
-@export var volumen_max_db: float = 0.0
+@export var distancia_max_sonido: float = 180.0
+@export var volumen_min_db: float = -12.0
+@export var volumen_max_db: float = 8.0
 
 var state: State = State.IDLE
 

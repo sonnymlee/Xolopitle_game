@@ -37,4 +37,5 @@ text = "DIFICULTAD: Dificil"
 
 [node name="SfxTeclado" type="AudioStreamPlayer" parent="." unique_id=1839204715]
 stream = ExtResource("3_teclado")
+volume_db = -6.0
 bus = &"SFX"

@@ -8,6 +8,14 @@ var musicas: Dictionary = {
 	"victoria": preload("res://assets/Audio/Music/MusVictoria.wav"),
 }
 
+# Volumen base en dB por pista para mantener una mezcla equilibrada con los SFX
+var volumenes_musica: Dictionary = {
+	"menu": -18.0,
+	"partida": -24.0,
+	"derrota": -19.5,
+	"victoria": -17.0,
+}
+
 # Aquí podrás ir agregando todos los efectos futuros (NPCs, objetos, UI, etc.)
 var efectos: Dictionary = {
 	# Ejemplo para cuando los tengas:
@@ -35,6 +43,7 @@ func reproducir_musica(nombre: String) -> void:
 		
 	musica_actual = nombre
 	reproductor_musica.stream = musicas[nombre]
+	reproductor_musica.volume_db = volumenes_musica.get(nombre, -15.0)
 	reproductor_musica.play()
 
 func detener_musica() -> void:

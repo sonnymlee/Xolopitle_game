@@ -200,4 +200,5 @@ grow_vertical = 2
 
 [node name="SfxPasos" type="AudioStreamPlayer" parent="." unique_id=1648293017]
 stream = ExtResource("5_pasos")
+volume_db = -12.0
 bus = &"SFX"
