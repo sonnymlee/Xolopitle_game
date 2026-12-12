@@ -16,7 +16,7 @@ func _ready() -> void:
 	btn_reintentar.pressed.connect(_on_reintentar_pressed)
 	btn_salir.pressed.connect(_on_salir_pressed)
 
-func _on_reintentar_pressed() -> void:
+func _guardar_puntaje_actual() -> void:
 	var nombre_jugador := input_nombre.text
 	if nombre_jugador == "":
 		nombre_jugador = "AAA"
@@ -25,7 +25,11 @@ func _on_reintentar_pressed() -> void:
 
 	Global.guardar_puntaje(nombre_jugador, Global.puntaje_actual)
 	Global.puntaje_actual = 0
+
+func _on_reintentar_pressed() -> void:
+	_guardar_puntaje_actual()
 	get_tree().change_scene_to_file("res://scenes/niveles/test.tscn")
 
 func _on_salir_pressed() -> void:
-	get_tree().quit()
+	_guardar_puntaje_actual()
+	get_tree().change_scene_to_file("res://scenes/ui/MenuInicio.tscn")

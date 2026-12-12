@@ -10,6 +10,7 @@ extends Control
 @onready var btn_salir: Button = $PanelBotones/BtnSalir
 
 func _ready() -> void:
+	AudioManager.reproducir_musica("victoria")
 	btn_reintentar.pressed.connect(_on_reintentar_pressed)
 	btn_salir.pressed.connect(_on_salir_pressed)
 	_mostrar_puntajes()

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c6k61bawd1cdu" path="res://scenes/entidades/objetivo.gd" id="1_ixotn"]
 [ext_resource type="Texture2D" uid="uid://snp6nnhc3f4x" path="res://assets/sprite/pc.png" id="2_ixotn"]
+[ext_resource type="AudioStream" uid="uid://caorolp67qfc8" path="res://assets/Audio/SFX/Teclado.wav" id="3_teclado"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tb0aa"]
 
@@ -33,3 +34,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_pe0jf")
 text = "Nodo"
 
 [node name="TimerHackeo" type="Timer" parent="." unique_id=549459401]
+
+[node name="SfxTeclado" type="AudioStreamPlayer" parent="." unique_id=1839204715]
+stream = ExtResource("3_teclado")
+bus = &"SFX"
