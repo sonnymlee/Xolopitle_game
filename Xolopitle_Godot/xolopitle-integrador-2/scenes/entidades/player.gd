@@ -20,6 +20,10 @@ var moveDirection: Vector2 = Vector2(0,0)
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_playback: AnimationNodeStateMachinePlayback = $AnimationTree["parameters/playback"]
+@onready var sfx_pasos: AudioStreamPlayer = $SfxPasos
+
+func _ready() -> void:
+	sfx_pasos.finished.connect(_on_sfx_pasos_finished)
 
 @warning_ignore("unused_parameter")
 func _physics_process(delta: float) -> void:
@@ -31,6 +35,13 @@ func movementLoop() -> void:
 	var motion: Vector2 = moveDirection.normalized() * Velocidad
 	set_velocity(motion)
 	move_and_slide()
+
+	if motion != Vector2.ZERO:
+		if not sfx_pasos.playing:
+			sfx_pasos.play()
+	else:
+		if sfx_pasos.playing:
+			sfx_pasos.stop()
 	
 	
 	if state == State.IDLE or State.MOVERX:
@@ -64,3 +75,7 @@ func update_animation() -> void:
 
 func collect(item):
 	inv.insert(item)
+
+func _on_sfx_pasos_finished() -> void:
+	if velocity != Vector2.ZERO:
+		sfx_pasos.play()

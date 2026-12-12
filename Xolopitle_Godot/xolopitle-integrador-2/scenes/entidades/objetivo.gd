@@ -23,6 +23,7 @@ var comandos_falsos = [
 
 @onready var info: Label = $LabelInfo
 @onready var timer: Timer = $TimerHackeo
+@onready var sfx_teclado: AudioStreamPlayer = $SfxTeclado
 
 func _ready() -> void:
 	info.visible = false
@@ -33,6 +34,7 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 	timer.timeout.connect(_on_timer_timeout)
 	timer.one_shot = true
+	sfx_teclado.finished.connect(_on_sfx_teclado_finished)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D and not completado:
@@ -67,6 +69,7 @@ func iniciar_hackeo() -> void:
 	puntos_hackeo = 0
 	info.text = "Iniciando hackeo...\nPresiona ESPACIO rápidamente!"
 	timer.start(tiempo_hackeo)
+	sfx_teclado.play()
 
 func actualizar_texto_hackeo() -> void:
 	# Elegimos un comando aleatorio para mostrar
@@ -76,6 +79,7 @@ func actualizar_texto_hackeo() -> void:
 func cancelar_hackeo() -> void:
 	esta_hackeando = false
 	timer.stop()
+	sfx_teclado.stop()
 	puntos_hackeo = 0
 	info.text = "Hackeo cancelado.\nPresiona ENTER para reintentar"
 
@@ -83,6 +87,7 @@ func _on_timer_timeout() -> void:
 	# El tiempo terminó, se completa el objetivo
 	esta_hackeando = false
 	completado = true
+	sfx_teclado.stop()
 	
 	var puntos_totales = valor + puntos_hackeo
 	Global.puntaje_actual += puntos_totales
@@ -90,3 +95,7 @@ func _on_timer_timeout() -> void:
 	
 	# ¡AQUÍ ESTÁ LA MAGIA! Destruye el nodo completo
 	queue_free()
+
+func _on_sfx_teclado_finished() -> void:
+	if esta_hackeando:
+		sfx_teclado.play()

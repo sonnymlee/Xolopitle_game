@@ -12,6 +12,10 @@ enum State {
 @export var aggro_range: float = 50
 @export_category("Related Scene")
 @export var death_scene: PackedScene
+@export_category("Audio")
+@export var distancia_max_sonido: float = 160.0
+@export var volumen_min_db: float = -24.0
+@export var volumen_max_db: float = 0.0
 
 var state: State = State.IDLE
 
@@ -21,21 +25,28 @@ var state: State = State.IDLE
 @onready var animation_playback: AnimationNodeStateMachinePlayback = $AnimationTree["parameters/playback"]
 @onready var player: CharacterBody2D = get_tree().get_first_node_in_group("player")
 @onready var nav_agent: NavigationAgent2D = $Navegacion
+@onready var sfx_pasos: AudioStreamPlayer2D = $SfxPasos
 
 func _ready() -> void:
 	animation_tree.set_active(true)
+	sfx_pasos.finished.connect(_on_sfx_pasos_finished)
 	
 func _physics_process(_delta: float) -> void:
+	var esta_moviendose := false
 
 	if distance_to_player() <= aggro_range:
 		state = State.CHASE
 		move()
+		esta_moviendose = true
 	elif global_position.distance_to(spawn_point) > 32:
 		state = State.RETURN
 		move()
+		esta_moviendose = true
 	elif state != State.IDLE:
 		state = State.IDLE
 		update_animation()
+
+	actualizar_sonido_pasos(esta_moviendose)
 		
 func distance_to_player() -> float:
 	if player == null:
@@ -86,8 +97,25 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		
 	if body.is_in_group("player"):
 		set_physics_process(false)
+		sfx_pasos.stop()
 		if death_scene != null:
 			# ¡ESTA ES LA LÍNEA CORREGIDA!
 			get_tree().call_deferred("change_scene_to_packed", death_scene)
 		else:
 			print("ERROR: death_scene vacía en el Inspector.")
+
+func actualizar_sonido_pasos(esta_moviendose: bool) -> void:
+	var dist := distance_to_player()
+	if not esta_moviendose or dist >= distancia_max_sonido:
+		if sfx_pasos.playing:
+			sfx_pasos.stop()
+		return
+
+	var cercania := clampf(1.0 - (dist / distancia_max_sonido), 0.0, 1.0)
+	sfx_pasos.volume_db = lerpf(volumen_min_db, volumen_max_db, cercania)
+	if not sfx_pasos.playing:
+		sfx_pasos.play()
+
+func _on_sfx_pasos_finished() -> void:
+	if state == State.CHASE or state == State.RETURN:
+		actualizar_sonido_pasos(true)

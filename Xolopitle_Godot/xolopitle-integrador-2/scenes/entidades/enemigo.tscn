@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bq0ab3277305l" path="res://assets/sprite/e1.png" id="1_7kcpm"]
 [ext_resource type="Script" uid="uid://dyrwgfdwarsmu" path="res://scenes/entidades/enemigo.gd" id="1_hlx46"]
 [ext_resource type="PackedScene" uid="uid://muhqgucab48s" path="res://scenes/ui/GameOver.tscn" id="2_1yqjy"]
+[ext_resource type="AudioStream" uid="uid://cvjos3mi2cu2j" path="res://assets/Audio/SFX/FootStepsEnemy.wav" id="3_pasos"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2pkav"]
 radius = 6.0
@@ -184,5 +185,11 @@ input_pickable = false
 [node name="ColisionHitbox" type="CollisionShape2D" parent="Hitbox" unique_id=1928606376]
 position = Vector2(0, -8)
 shape = SubResource("CapsuleShape2D_pt7sq")
+
+[node name="SfxPasos" type="AudioStreamPlayer2D" parent="." unique_id=1758392041]
+stream = ExtResource("3_pasos")
+max_distance = 4000.0
+attenuation = 0.01
+bus = &"SFX"
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
